@@ -24,19 +24,19 @@ library(rgdal)
 library(raster)
 library(plyr)
 
-# load your points
+load your points
 points <- readOGR("points.shp", "points")
 
-# create a blank raster that has the same extent as the points layer
+create a blank raster that has the same extent as the points layer
 r <- raster(ext=extent(points))
 
-# set the resolution of the raster to the size of the cell you want
+set the resolution of the raster to the size of the cell you want
 res(r) <- 1000
 
-# use the count function from the plyr package
+use the count function from the plyr package
 re <- extract(r, y, fun='count')
 
-# add raster coordinate info to column
+add raster coordinate info to column
 
 ----------------------------------------------------------------------------
 
